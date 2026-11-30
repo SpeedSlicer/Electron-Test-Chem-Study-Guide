@@ -1,0 +1,12 @@
+{
+  "type": "mc",
+  "prompt": "As wavelength (λ) decreases, what happens to frequency (ν) and energy (E)?",
+  "options": [
+    "Both frequency and energy decrease",
+    "Frequency increases and energy decreases",
+    "Both frequency and energy increase",
+    "Only wavelength changes while energy stays constant"
+  ],
+  "answerIndex": 2,
+  "explanation": "From c = λν and E = hν, a shorter wavelength always means higher frequency and higher energy."
+}

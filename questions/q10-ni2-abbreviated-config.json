@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "Write the abbreviated electron configuration for a Ni²⁺ ion (Nickel, #28).",
+  "placeholder": "e.g. [Ar] ...",
+  "accepted": ["[Ar] 3d8", "[Ar]3d8"],
+  "displayAnswer": "[Ar] 3d⁸",
+  "explanation": "Neutral Ni (#28) is [Ar] 4s² 3d⁸. Removing the two 4s electrons first leaves [Ar] 3d⁸."
+}

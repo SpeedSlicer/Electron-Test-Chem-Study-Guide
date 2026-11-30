@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "How many unpaired electrons does Ni²⁺ ([Ar] 3d⁸) have?",
+  "placeholder": "Type a number...",
+  "accepted": ["2", "two", "2 unpaired", "2 unpaired electrons"],
+  "displayAnswer": "2",
+  "explanation": "Across the five 3d orbitals, 8 electrons fill as [↑↓][↑↓][↑↓][↑ ][↑ ], leaving 2 unpaired electrons."
+}

@@ -1,0 +1,12 @@
+{
+  "type": "mc",
+  "prompt": "Which statement accurately describes a p orbital?",
+  "options": [
+    "Spherical shape with 1 orientation per energy level",
+    "Dumbbell-shaped with 3 perpendicular orientations (px, py, pz)",
+    "Dumbbell-shaped with 5 orientations holding up to 10 electrons",
+    "Can hold up to 6 electrons inside a single orbital"
+  ],
+  "answerIndex": 1,
+  "explanation": "Each p sublevel contains 3 perpendicular dumbbell orbitals (px, py, pz), and every orbital holds at most 2 electrons."
+}

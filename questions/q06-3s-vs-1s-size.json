@@ -1,0 +1,12 @@
+{
+  "type": "mc",
+  "prompt": "How does a 3s orbital compare to a 1s orbital?",
+  "options": [
+    "3s is larger and farther from the nucleus than 1s",
+    "3s is smaller and closer to the nucleus than 1s",
+    "3s is dumbbell-shaped while 1s is spherical",
+    "3s holds 6 electrons while 1s holds 2"
+  ],
+  "answerIndex": 0,
+  "explanation": "Both are spherical s orbitals holding up to 2 electrons, but a higher principal level n means a larger orbital."
+}

@@ -1,0 +1,15 @@
+{
+  "teacherName": "Mr. Dimino",
+  "typewriterMsPerChar": 22,
+  "boilFps": 7.5,
+  "voiceSyllables": [
+    { "type": "shoop", "f0": 210, "f1": 310, "formant0": 420, "formant1": 780, "dur": 0.095, "noise": "sh" },
+    { "type": "a",     "f0": 255, "f1": 235, "formant0": 760, "formant1": 680, "dur": 0.055, "noise": null },
+    { "type": "doop",  "f0": 185, "f1": 270, "formant0": 390, "formant1": 720, "dur": 0.088, "noise": "d"  },
+    { "type": "a",     "f0": 245, "f1": 265, "formant0": 780, "formant1": 860, "dur": 0.052, "noise": null },
+    { "type": "doop",  "f0": 220, "f1": 330, "formant0": 440, "formant1": 840, "dur": 0.092, "noise": "d"  },
+    { "type": "shood", "f0": 195, "f1": 165, "formant0": 500, "formant1": 380, "dur": 0.085, "noise": "sh" },
+    { "type": "op",    "f0": 280, "f1": 210, "formant0": 640, "formant1": 420, "dur": 0.062, "noise": "p"  },
+    { "type": "doosh", "f0": 200, "f1": 295, "formant0": 410, "formant1": 760, "dur": 0.090, "noise": "d"  }
+  ]
+}

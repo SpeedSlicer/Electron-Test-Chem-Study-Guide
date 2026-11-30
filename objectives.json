@@ -1,0 +1,251 @@
+[
+  {
+    "id": "obj-1",
+    "number": 1,
+    "shortLabel": "1. EM Spectrum",
+    "title": "1. Electromagnetic Radiation Spectrum",
+    "diagram": "em_spectrum",
+    "beats": [
+      {
+        "pose": "wave",
+        "text": "Let's start with electromagnetic radiation. Light travels as waves carrying energy—as wavelength (λ) gets shorter, both frequency (ν) and energy (E) increase."
+      },
+      {
+        "pose": "point",
+        "text": "From longest wavelength to highest energy, the order is: Radio, Microwaves, Infrared (IR), Visible light, Ultraviolet (UV), X-rays, and Gamma rays. Keep the two key equations handy: c = λν and E = hν."
+      }
+    ]
+  },
+  {
+    "id": "obj-2",
+    "number": 2,
+    "shortLabel": "2. Spectra Types",
+    "title": "2. Key Features of Atomic Emission Spectra",
+    "diagram": "emission_spectra",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "When white light passes through a prism, you see a continuous spectrum—all visible wavelengths blended together with no gaps."
+      },
+      {
+        "pose": "think",
+        "text": "An atomic emission, or bright-line, spectrum looks different: it shows discrete colored lines separated by dark regions. Because every element has a unique electron arrangement, its spectrum acts like an element fingerprint."
+      }
+    ]
+  },
+  {
+    "id": "obj-3",
+    "number": 3,
+    "shortLabel": "3. Quantum Jumps",
+    "title": "3. Explaining Emission Spectra (Modern Model)",
+    "diagram": "bohr_jumps",
+    "beats": [
+      {
+        "pose": "think",
+        "text": "Normally, electrons sit in the lowest available energy levels, called the ground state. When an atom absorbs a specific quantum of energy from heat or electricity, an electron jumps to a higher, unstable excited state."
+      },
+      {
+        "pose": "point",
+        "text": "That excited electron quickly falls back to a lower energy level and releases the exact energy difference as a photon of light. Because energy levels are quantized, only specific wavelengths appear. Let's try a quick worksheet."
+      }
+    ],
+    "afterWorksheet": {
+      "id": "ws-1",
+      "title": "Worksheet 1",
+      "timeSeconds": 45,
+      "introLine": "Let's check your understanding of light and spectra.",
+      "questionFiles": [
+        "questions/q01-em-highest-energy.json",
+        "questions/q02-wavelength-frequency.json",
+        "questions/q03-photon-emission.json"
+      ]
+    }
+  },
+  {
+    "id": "obj-4",
+    "number": 4,
+    "shortLabel": "4. Orbital Size",
+    "title": "4. Energy Level & Orbital Size",
+    "diagram": "orbital_size",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "Moving into the modern model of the atom: as the principal energy level (n) increases from 1 to 2 to 3 to 4, the average distance of the electron from the nucleus increases."
+      },
+      {
+        "pose": "wave",
+        "text": "That means the size of the orbitals increases with n. For example, a 3s orbital is larger than a 2s orbital, which is larger than a 1s orbital."
+      }
+    ]
+  },
+  {
+    "id": "obj-5",
+    "number": 5,
+    "shortLabel": "5. n, n², 2n²",
+    "title": "5. Sublevels, Orbitals & Electrons per Level",
+    "diagram": "energy_table",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "Take a look at the table on the board. Each principal energy level n has n sublevels, n² total orbitals, and holds a maximum of 2n² electrons: 2 for n=1, 8 for n=2, 18 for n=3, and 32 for n=4."
+      },
+      {
+        "pose": "think",
+        "text": "Sublevel orbital counts are s = 1, p = 3, d = 5, and f = 7. By the Pauli Exclusion Principle, every individual orbital holds at most 2 electrons with opposite spins."
+      }
+    ]
+  },
+  {
+    "id": "obj-6",
+    "number": 6,
+    "shortLabel": "6. s & p Shapes",
+    "title": "6. Shapes of s and p Orbitals",
+    "diagram": "orbital_shapes",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "Now let's look at orbital shapes. An s orbital is spherical—centered around the nucleus—with just 1 orientation per energy level."
+      },
+      {
+        "pose": "wave",
+        "text": "A p orbital is dumbbell-shaped, with two lobes on opposite sides of the nucleus, and 3 perpendicular orientations along the x, y, and z axes (pₓ, pᵧ, and p_z). Ready for the next worksheet?"
+      }
+    ],
+    "afterWorksheet": {
+      "id": "ws-2",
+      "title": "Worksheet 2",
+      "timeSeconds": 45,
+      "introLine": "Let's review energy levels, orbital counts, and shapes.",
+      "questionFiles": [
+        "questions/q04-max-electrons-n3.json",
+        "questions/q05-p-orbital-shape.json",
+        "questions/q06-3s-vs-1s-size.json"
+      ]
+    }
+  },
+  {
+    "id": "obj-7",
+    "number": 7,
+    "shortLabel": "7. Full Configs",
+    "title": "7. Full Electron Configurations (#1–54)",
+    "diagram": "aufbau_full",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "According to the Aufbau Principle, electrons fill orbitals in order of increasing energy: 1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p. Notice that 4s fills before 3d."
+      },
+      {
+        "pose": "think",
+        "text": "Here are three examples through element #54: Oxygen (#8) is 1s² 2s² 2p⁴, Iron (#26) is 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶, and Xenon (#54) fills all the way through 5p⁶."
+      }
+    ]
+  },
+  {
+    "id": "obj-8",
+    "number": 8,
+    "shortLabel": "8. Noble Gas",
+    "title": "8. Abbreviated (Noble Gas) Configurations",
+    "diagram": "noble_gas",
+    "beats": [
+      {
+        "pose": "think",
+        "text": "To save time on larger atoms, you can replace the core electrons with the symbol of the preceding Group 18 noble gas—He, Ne, Ar, Kr, or Xe—in brackets, then write the remaining outer electrons."
+      },
+      {
+        "pose": "point",
+        "text": "For example, Sulfur (#16) becomes [Ne] 3s² 3p⁴ since Neon accounts for 1s² 2s² 2p⁶. Bromine (#35) becomes [Ar] 4s² 3d¹⁰ 4p⁵."
+      }
+    ]
+  },
+  {
+    "id": "obj-9",
+    "number": 9,
+    "shortLabel": "9. Ion Configs",
+    "title": "9. Electron Configurations for Ions",
+    "diagram": "ions",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "For main-group ions, anions gain electrons to reach a noble gas octet (O²⁻ is [Ne], Cl⁻ is [Ar]), while cations lose valence electrons (Mg²⁺ and Al³⁺ are both [Ne])."
+      },
+      {
+        "pose": "think",
+        "text": "For transition metal cations (Groups 3–12), always remove electrons from the highest principal energy level (the s orbital) before removing d electrons. So neutral Fe ([Ar] 4s² 3d⁶) becomes Fe²⁺ ([Ar] 3d⁶) and Fe³⁺ ([Ar] 3d⁵). Let's practice."
+      }
+    ],
+    "afterWorksheet": {
+      "id": "ws-3",
+      "title": "Worksheet 3",
+      "timeSeconds": 50,
+      "introLine": "Try these electron configuration and ion questions.",
+      "questionFiles": [
+        "questions/q07-oxygen-full-config.json",
+        "questions/q08-fe2-ion-config.json",
+        "questions/q09-aufbau-after-3p.json"
+      ]
+    }
+  },
+  {
+    "id": "obj-10",
+    "number": 10,
+    "shortLabel": "10. Orbital Boxes",
+    "title": "10. Complete & Abbreviated Orbital Diagrams",
+    "diagram": "orbital_diagrams",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "When drawing orbital diagrams, Hund's Rule says to place one electron with parallel spin (↑) in each degenerate orbital before pairing them up."
+      },
+      {
+        "pose": "think",
+        "text": "And by the Pauli Exclusion Principle, paired electrons in the same orbital must have opposite spins (↑↓). Notice how Nitrogen (#7) and Phosphorus (#15) each end with three single upward arrows across the three p orbitals."
+      }
+    ]
+  },
+  {
+    "id": "obj-11",
+    "number": 11,
+    "shortLabel": "11. Valence e⁻",
+    "title": "11. Determining Valence Electrons",
+    "diagram": "valence",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "Valence electrons are the electrons in the highest occupied principal energy level—the largest n number. For main-group elements, Groups 1, 2, and 13–18 correspond to 1 through 8 valence electrons (with Helium as the exception at 2)."
+      },
+      {
+        "pose": "wave",
+        "text": "From a full or abbreviated configuration like Bromine ([Ar] 4s² 3d¹⁰ 4p⁵), the highest level is n = 4, so you add 4s² + 4p⁵ = 7 valence electrons and ignore the inner 3d¹⁰."
+      }
+    ]
+  },
+  {
+    "id": "obj-12",
+    "number": 12,
+    "shortLabel": "12. Read Diagrams",
+    "title": "12. Interpreting Orbital Diagrams (Sulfur)",
+    "diagram": "interpret_sulfur",
+    "beats": [
+      {
+        "pose": "point",
+        "text": "Let's read Sulfur (#16) together from its diagram. It has 2 unpaired electrons in 3p, 6 valence electrons in n = 3, 3 occupied energy levels, and 2 full energy levels since n = 3 is missing 3p and 3d electrons."
+      },
+      {
+        "pose": "wave",
+        "text": "Counting further, Sulfur has 5 occupied sublevels (4 full), 9 total occupied orbitals (3 s and 6 p), and 7 full orbitals (3 s and 4 p). Let's finish up with the final worksheet."
+      }
+    ],
+    "afterWorksheet": {
+      "id": "ws-4",
+      "title": "Worksheet 4",
+      "timeSeconds": 60,
+      "introLine": "Let's wrap up with a final check on ions, valence electrons, and orbitals.",
+      "questionFiles": [
+        "questions/q10-ni2-abbreviated-config.json",
+        "questions/q11-nickel-valence-electrons.json",
+        "questions/q12-ni2-unpaired-electrons.json",
+        "questions/q13-bromine-valence-electrons.json"
+      ]
+    }
+  }
+]

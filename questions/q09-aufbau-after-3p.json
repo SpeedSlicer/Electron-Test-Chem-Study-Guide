@@ -1,0 +1,7 @@
+{
+  "type": "mc",
+  "prompt": "Which sublevel fills immediately after 3p according to the Aufbau Principle?",
+  "options": ["3d", "4s", "4p", "3s"],
+  "answerIndex": 1,
+  "explanation": "The Aufbau filling order goes 1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p."
+}

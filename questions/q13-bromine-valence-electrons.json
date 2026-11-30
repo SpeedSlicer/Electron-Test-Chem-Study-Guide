@@ -1,0 +1,7 @@
+{
+  "type": "mc",
+  "prompt": "How many valence electrons does Bromine ([Ar] 4s² 3d¹⁰ 4p⁵) have?",
+  "options": ["5", "7", "10", "17"],
+  "answerIndex": 1,
+  "explanation": "Only electrons in the highest energy level (n = 4) count: 4s² + 4p⁵ = 7 valence electrons, ignoring the inner 3d¹⁰."
+}

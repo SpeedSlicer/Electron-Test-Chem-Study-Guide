@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "Write the abbreviated electron configuration for an Fe²⁺ ion (neutral Fe is [Ar] 4s² 3d⁶).",
+  "placeholder": "e.g. [Ar] ...",
+  "accepted": ["[Ar] 3d6", "[Ar]3d6"],
+  "displayAnswer": "[Ar] 3d⁶",
+  "explanation": "Transition metal cations always lose electrons from the highest principal energy level (4s) before any 3d electrons."
+}

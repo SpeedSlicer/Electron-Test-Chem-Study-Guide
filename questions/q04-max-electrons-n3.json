@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "What is the maximum number of electrons that principal energy level n = 3 can hold?",
+  "placeholder": "Type a number...",
+  "accepted": ["18", "eighteen", "18 electrons", "18 e-"],
+  "displayAnswer": "18",
+  "explanation": "Using 2n², level n = 3 holds 2(3²) = 18 electrons across 3s (2), 3p (6), and 3d (10)."
+}

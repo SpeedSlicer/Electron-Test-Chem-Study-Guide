@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Guide for Chem!!</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-boil-frame="0">
+  <!-- 4-frame SVG displacement filters for frame-by-frame wiggling lines -->
+  <svg class="svg-filters" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="boil-0" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="2" seed="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="boil-1" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="turbulence" baseFrequency="0.024" numOctaves="2" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="boil-2" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="turbulence" baseFrequency="0.021" numOctaves="2" seed="23" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="boil-3" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="37" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Main Stage: Whiteboard + Mr. Dimino + Dialogue Box -->
+    <main class="stage-area">
+      <div class="canvas-wrap">
+        <canvas id="stage-canvas" width="920" height="440" aria-label="Mr. Dimino and whiteboard"></canvas>
+      </div>
+
+      <section class="dialogue-wrap" id="dialogue-box" role="region" aria-live="polite" tabindex="0">
+        <div class="dialogue-frame wiggly-border" aria-hidden="true"></div>
+        <div class="dialogue-inner">
+          <h1 class="speaker-name" id="speaker-name">Mr. Dimino</h1>
+          <p class="dialogue-text" id="dialogue-text"></p>
+          <div class="dialogue-controls">
+            <button type="button" class="sketch-btn sketch-btn-ghost" id="btn-prev">←</button>
+            <button type="button" class="sketch-btn sketch-btn-solid" id="btn-next">→</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Objective Menu -->
+    <nav class="bottom-menu" aria-label="Objectives">
+      <div class="bottom-menu-track" id="objective-menu"></div>
+    </nav>
+  </div>
+
+  <!-- Minimal Click-to-Start Screen (unlocks browser audio) -->
+  <div class="overlay" id="start-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="modal-card start-card">
+      <div class="modal-frame wiggly-border" aria-hidden="true"></div>
+      <div class="modal-content">
+        <h2 id="start-title" class="start-title">Study Guide for Chem!!</h2>
+        <button type="button" class="sketch-btn sketch-btn-solid sketch-btn-lg" id="btn-start">START</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timed Worksheet Overlay -->
+  <div class="overlay hidden" id="worksheet-overlay" role="dialog" aria-modal="true" aria-labelledby="ws-title">
+    <div class="worksheet-shell">
+      <div class="worksheet-panel">
+        <div class="modal-frame wiggly-border" aria-hidden="true"></div>
+        <div class="worksheet-header">
+          <h2 id="ws-title" class="ws-title">Worksheet</h2>
+          <span class="ws-timer-value" id="ws-timer-value">00:45</span>
+        </div>
+
+        <form id="ws-form" class="ws-questions" autocomplete="off"></form>
+      </div>
+
+      <div class="worksheet-footer">
+        <div class="modal-frame wiggly-border" aria-hidden="true"></div>
+        <div class="ws-footer-inner">
+          <p class="ws-commentary" id="ws-commentary"></p>
+          <button type="button" class="sketch-btn sketch-btn-solid" id="btn-ws-submit">CHECK ANSWERS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal End Overlay -->
+  <div class="overlay hidden" id="summary-overlay" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <div class="modal-card summary-card">
+      <div class="modal-frame wiggly-border" aria-hidden="true"></div>
+      <div class="modal-content">
+        <h2 id="summary-title" class="start-title">DONE</h2>
+        <p class="summary-score" id="summary-score"></p>
+        <button type="button" class="sketch-btn sketch-btn-solid" id="btn-summary-restart">AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="canvas.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
