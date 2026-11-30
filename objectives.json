@@ -35,7 +35,7 @@
     "afterWorksheet": {
       "id": "ws-1",
       "title": "Worksheet 1 — Light & Spectra",
-      "timeSeconds": 50,
+      "timeSeconds": 250,
       "introLine": "Check the key wave and emission spectrum concepts.",
       "questionFiles": [
         "questions/q01-em-speed.json",
@@ -81,7 +81,7 @@
     "afterWorksheet": {
       "id": "ws-2",
       "title": "Worksheet 2 — Orbitals & Full Configs",
-      "timeSeconds": 50,
+      "timeSeconds": 300,
       "introLine": "Check orbital definitions, capacities, and full configurations.",
       "questionFiles": [
         "questions/q05-orbital-definition.json",
@@ -144,7 +144,7 @@
     "afterWorksheet": {
       "id": "ws-3",
       "title": "Worksheet 3 — Shorthand & Diagrams",
-      "timeSeconds": 50,
+      "timeSeconds": 250,
       "introLine": "Practice noble gas shorthand and reading orbital diagrams.",
       "questionFiles": [
         "questions/q09-identify-shorthand.json",
@@ -189,7 +189,7 @@
     "afterWorksheet": {
       "id": "ws-4",
       "title": "Worksheet 4 — Valence & Ions Final Check",
-      "timeSeconds": 60,
+      "timeSeconds": 250,
       "introLine": "Final test check covering ions, valence electrons, and unpaired electrons.",
       "questionFiles": [
         "questions/q12-ni2-abbreviated-config.json",
