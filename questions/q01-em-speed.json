@@ -1,0 +1,12 @@
+{
+  "type": "mc",
+  "prompt": "True or false: Gamma radiation moves at a faster velocity than radio waves.",
+  "options": [
+    "True — gamma rays have more energy so they travel faster",
+    "False — all electromagnetic radiation travels at the same speed (c = 3.00 × 10⁸ m/s)",
+    "True — shorter wavelengths always move faster through space",
+    "False — radio waves travel faster because their wavelengths are longer"
+  ],
+  "answerIndex": 1,
+  "explanation": "All electromagnetic radiation travels at the speed of light (c = 3.00 × 10⁸ m/s). Gamma rays simply have higher frequency and energy."
+}

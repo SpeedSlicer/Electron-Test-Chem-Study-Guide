@@ -1,0 +1,7 @@
+{
+  "type": "mc",
+  "prompt": "In Phosphorus (1s² 2s² 2p⁶ 3s² 3p³), how many sublevels containing dumbbell-shaped orbitals hold electrons?",
+  "options": ["1", "2", "3", "6"],
+  "answerIndex": 1,
+  "explanation": "Dumbbell-shaped orbitals are p orbitals. Phosphorus has electrons in 2p and 3p, which is 2 sublevels."
+}

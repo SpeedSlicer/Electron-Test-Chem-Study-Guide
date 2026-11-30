@@ -1,5 +1,10 @@
 {
-  "teacherName": "Mr. Dimino",
+  "teacherName": "Mr. Dimino, Master of Electrons",
+  "githubUrl": "https://github.com/SpeedSlicer/Electron-Test-Chem-Study-Guide",
+  "backingTrack": {
+    "src": "music/backing-track.m4a",
+    "volume": 0.4
+  },
   "typewriterMsPerChar": 22,
   "boilFps": 7.5,
   "voiceSyllables": [

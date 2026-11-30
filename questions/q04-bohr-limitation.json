@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "Which single element's atomic emission spectrum can Bohr's model accurately predict?",
+  "placeholder": "Element name or symbol...",
+  "accepted": ["hydrogen", "h"],
+  "displayAnswer": "Hydrogen (H)",
+  "explanation": "Bohr's model only predicts the atomic emission spectrum for hydrogen (a one-electron system)."
+}

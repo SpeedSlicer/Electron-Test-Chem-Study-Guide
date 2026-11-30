@@ -1,0 +1,12 @@
+{
+  "type": "mc",
+  "prompt": "Under which circumstance does an electron possess the most potential energy?",
+  "options": [
+    "In the first energy level (n = 1), because it is closer to the nucleus",
+    "In the first energy level (n = 1), because it is farther from the nucleus",
+    "In the fifth energy level (n = 5), because it is closer to the nucleus",
+    "In the fifth energy level (n = 5), because it is farther from the nucleus"
+  ],
+  "answerIndex": 3,
+  "explanation": "Higher energy levels are farther from the nucleus and hold greater potential energy. Electrons release light when falling back down."
+}

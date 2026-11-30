@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "Identify the neutral element with abbreviated configuration [Ar] 4s² 3d¹⁰ 4p⁴.",
+  "placeholder": "Element symbol or name...",
+  "accepted": ["se", "selenium"],
+  "displayAnswer": "Se (Selenium)",
+  "explanation": "Argon has 18 electrons, plus 2 + 10 + 4 = 16 more, totaling 34 electrons: Selenium (Se, #34)."
+}

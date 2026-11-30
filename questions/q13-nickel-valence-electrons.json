@@ -4,5 +4,5 @@
   "placeholder": "Type a number...",
   "accepted": ["2", "two", "2 valence", "2 valence electrons", "2 e-"],
   "displayAnswer": "2",
-  "explanation": "In [Ar] 4s² 3d⁸, the highest occupied principal energy level is n = 4 (4s²), so neutral Nickel has 2 valence electrons."
+  "explanation": "Neutral Ni is [Ar] 4s² 3d⁸. The outermost level is n = 4 (4s²), giving 2 valence electrons (as with transition metals)."
 }

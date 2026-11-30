@@ -4,5 +4,5 @@
   "placeholder": "e.g. 1s2 2s2 ...",
   "accepted": ["1s2 2s2 2p4", "1s22s22p4"],
   "displayAnswer": "1s² 2s² 2p⁴",
-  "explanation": "Oxygen has 8 electrons, which fill 1s² 2s² 2p⁴ in Aufbau order."
+  "explanation": "Oxygen has 8 electrons filling in Aufbau order: 1s² 2s² 2p⁴."
 }

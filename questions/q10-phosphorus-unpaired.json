@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "Using Hund's Rule, how many unpaired electrons does Phosphorus (P, #15) have?",
+  "placeholder": "Type a number...",
+  "accepted": ["3", "three", "3 unpaired", "3 unpaired electrons"],
+  "displayAnswer": "3",
+  "explanation": "Phosphorus ends in 3p³, which places one parallel arrow in each of the three 3p orbitals: [↑ ][↑ ][↑ ] → 3 unpaired electrons."
+}

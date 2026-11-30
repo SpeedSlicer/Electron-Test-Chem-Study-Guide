@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "Identify the neutral element with electron configuration 1s² 2s² 2p⁶ 3s² 3p².",
+  "placeholder": "Element symbol or name...",
+  "accepted": ["si", "silicon"],
+  "displayAnswer": "Si (Silicon)",
+  "explanation": "Add the superscripts: 2 + 2 + 6 + 2 + 2 = 14 electrons, which is Silicon (Si, #14)."
+}

@@ -1,0 +1,12 @@
+{
+  "type": "mc",
+  "prompt": "How is an atomic orbital defined in the modern model of the atom?",
+  "options": [
+    "A fixed circular orbit around the nucleus holding 8 electrons",
+    "A 3D region in space with a 90% probability of finding an electron (holds up to 2 e⁻)",
+    "The exact path an electron follows around the nucleus",
+    "A region in the nucleus where protons and neutrons spin"
+  ],
+  "answerIndex": 1,
+  "explanation": "An atomic orbital is a 3D region in space with a 90% probability of finding an electron, holding at most 2 electrons with opposite spins."
+}

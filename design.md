@@ -68,43 +68,31 @@ Every click and worksheet event triggers a distinct procedural Web Audio sound:
   - *High score (≥ 75%):* Joyful warbly surreal arpeggio ("shoop-a-doop-ding!").
   - *Needs review (< 75%):* Goofy melting pitch-drop trombone wobble (encouraging, never harsh).
 
-### 3.3 Backing Track (Deferred per User Request)
-- **Decision:** Keep the site free of any built-in music file hook or `"ADD FILE"` button in the HUD (`audio.js` handles only Mr. Dimino's synthesized voice and surreal UI/worksheet SFX).
-- **Rationale:** The user will wire in their own backing track directly later; leaving out placeholder audio tags and `"MUSIC: ADD FILE"` UI keeps the interface clean and avoids unnecessary clutter or missing-file requests.
+### 3.3 Backing Track
+- **Decision:** Added an original, royalty-free, calm 4-part a cappella backing loop at `music/backing-track.m4a` (92 KB, seamless 8-bar / 84 BPM loop in D Dorian with formant-synthesized vocal bass, humming choir pads, sleepy pitch-bent scat melody, and soft mouth percussion — inspired by *Crash Twinsanity*'s calm Spiralmouth vocal tracks). Configured via `backingTrack` in `config.json` and started automatically on `START` with no extra HUD buttons.
+- **Rationale:** Provides an immediately playable, goofy, calm voice-based backing track without copyright issues, while remaining trivial to swap for any user-supplied track via `config.json`.
 
 ---
 
 ## 4. Pedagogical Design & Under-5-Minute Pacing Budget
 
-### 4.1 Complete Curriculum Coverage (All 12 Objectives + Practice Check)
-Every single fact, equation, rule, and worked example from `esign.md` is faithfully taught and tested:
-1. **EM Radiation Spectrum** — Radio → Microwave → IR → Visible → UV → X-ray → Gamma; inverse $\lambda$ vs. $\nu$ & $E$; $c=\lambda\nu$ and $E=h\nu$.
-2. **Atomic Emission Spectra Features** — Continuous rainbow vs. discrete bright-line spectrum; element "fingerprint".
-3. **Modern Model Explanation** — Ground state → Excitation (absorption) → Emission (photon release) → Quantized energy drops.
-4. **Energy Level & Orbital Size** — Increasing $n$ ($1 \to 2 \to 3 \to 4$) increases distance from nucleus & orbital size ($1s < 2s < 3s$).
-5. **Sublevels, Orbitals & Max Electrons** — $n$ sublevels, $n^2$ orbitals, $2n^2$ max electrons; Pauli limit of 2 electrons per orbital with opposite spins.
-6. **Shapes of $s$ and $p$ Orbitals** — $s$ is spherical (1 orientation); $p$ is dumbbell-shaped with 3 perpendicular orientations ($p_x, p_y, p_z$).
-7. **Full Electron Configurations (#1–54)** — Aufbau order (`1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p`) with O (#8), Fe (#26), and Xe (#54).
-8. **Abbreviated (Noble Gas) Configurations** — Core replacement with preceding Group 18 noble gas (`He, Ne, Ar, Kr, Xe`); S (#16) and Br (#35).
-9. **Ion Electron Configurations** — Anions gain (`O²⁻`, `Cl⁻`); main-group cations lose (`Mg²⁺`, `Al³⁺`); **transition metal cations remove highest $n$ ($s$) electrons FIRST** (`Fe` → `Fe²⁺` → `Fe³⁺`).
-10. **Orbital Diagrams** — Hund's Rule (fill degenerate orbitals singly with parallel `↑` before pairing `↑↓`) + Pauli Exclusion (`↑↓`); complete N (#7) and abbreviated P (#15).
-11. **Determining Valence Electrons** — Electrons in highest occupied $n$; main-group shortcut (Groups 1–2, 13–18; He = 2); Br (`4s² + 4p⁵ = 7`, ignoring `3d¹⁰`).
-12. **Interpreting Orbital Diagrams** — Full Sulfur (S, #16) breakdown (2 unpaired, 3 occupied levels, 2 full levels, 5 occupied sublevels, 4 full sublevels, 9 occupied orbitals, 7 full orbitals, 6 valence $e^-$).
-- **Final Boss Worksheet:** Directly incorporates the **Practice Check Question** from `esign.md` on **$Ni^{2+}$ (Nickel, #28)** — abbreviated configuration (`[Ar] 3d8`), neutral Ni valence electrons (`2`), and unpaired electrons in `Ni²⁺` (`2`).
+### 4.1 Concise Curriculum Alignment (`esign.md` + Class PPT + WS Packet KEY)
+After auditing `Electron class ppt.pptx.pdf` (`U5 SC1–SC10`) and `Electrons WS Packet 2425 KEY.pdf`, the guide was streamlined from 12 objectives into **9 concise, non-redundant objectives** that follow the exact flow of the class slides while adding every missing test item:
+
+1. **Light, Waves & EM Spectrum (`SC1–SC2`)** — Rutherford limitation / Flame Test; wave anatomy (wavelength $\lambda$, frequency $\nu$ in $s^{-1}$, amplitude); three characteristics of light (wave, EMR with electric + magnetic fields all moving at the **same speed $c = 3.00 \times 10^8\text{ m/s}$**, dual wave/photon quantized nature); $c = \lambda\nu$ (inverse), $E = h\nu$ (direct, $h = 6.63 \times 10^{-34}\text{ J}\cdot\text{s}$); EM spectrum including Radar & Visible ROYGBIV.
+2. **Atomic Emission Spectra & Bohr Model (`SC3`)** — Continuous vs. bright-line spectrum ("fingerprint"); **lines converge at higher energy**; absorption moves $e^-$ farther from nucleus (higher potential energy), emission releases exact gap as **light**; Lyman (UV) / Balmer (Hydrogen's 4 visible lines: 410, 434, 486, 656 nm) / Paschen (IR); **Bohr limitation: predicts Hydrogen ($1\,e^-$) only**.
+3. **Modern Atom, Orbitals & 4 Descriptors (`SC4`)** — Schrödinger probability/wave model; **orbital = 3D region with 90% probability of finding an electron (max $2\,e^-$, opposite spins)**; 4 quantum descriptors ($n$ distance/size $1s < 2s < 3s$, sublevel $s/p/d/f$ shape, magnetic orientation $1/3/5/7$, spin $+1/2$ or $-1/2$); $s$ spherical vs. $p$ dumbbell ($p_x, p_y, p_z$); $n$, $n^2$, $2n^2$ table ($2, 8, 18, 32$).
+4. **Full Electron Configurations #1–54 (`SC5–SC6`)** — Subatomic roles (proton = identity, neutron = mass, electron = reactivity); Aufbau order + Periodic Table $s/p/d/f$ blocks; full configs (`O`, `Fe`, `Ni`, `Xe`); **identifying an element from its configuration** by summing superscripts.
+5. **Abbreviated (Noble Gas) Configurations (`SC7`)** — Preceding Group 18 noble gas in brackets (`[He], [Ne], [Ar], [Kr], [Xe]`), including writing a noble gas like `Ne` as `[He] 2s² 2p⁶`; identifying elements from shorthand.
+6. **Orbital Diagrams (`SC8`)** — Displays all 4 descriptors; Aufbau + Pauli + Hund's Rule; complete (`N`) and abbreviated (`P`, `Ti`) diagrams.
+7. **Interpreting Orbital Diagrams (`WS#3 Q6` + `esign #12`)** — Complete Phosphorus (`#15`: 3 unpaired, 4 occupied orbitals in $n=3$, 2 dumbbell/$p$ sublevels, 4 full sublevels, 6 full orbitals, 2 full levels, 5 valence) and Sulfur (`#16`) breakdowns.
+8. **Valence Electrons (`SC9`)** — Outermost principal energy level (largest $n$); `N`, `Fe`, `Br` (ignoring inner $3d$); periodic table pattern (Groups 1–2, 13–18 → 1–8, `He = 2`, **transition metals = 2**).
+9. **Ion Electron Configurations (`SC10`)** — Ion = unequal protons and electrons; write neutral first, add for anions, subtract from **outermost energy level** for cations (`O²⁻`, `N³⁻`, `Na⁺`, `Mg²⁺`, `Al³⁺`, `P³⁻`, `Cl⁻`); transition metal cations always remove highest $s$ before $d$ (`Ti²⁺`, `Fe²⁺`, `Fe³⁺`, `Zn²⁺`, `Ni²⁺`).
 
 ### 4.2 Time Budget (Target: 3.5 – 4.5 Minutes Total)
-To strictly satisfy *"Keep the game under 5 minutes"* without rushing comprehension:
-
-| Segment | Content | Estimated Time |
-| --- | --- | --- |
-| **Intro Card** | 1 snappy welcome screen (unlocks audio) | ~5 sec |
-| **Unit 1: Light & Spectra** (Obj 1–3) | 6 tight dialogue beats (~10s each) + **Worksheet 1** (3 Qs, 45s timer) | ~75 sec |
-| **Unit 2: Modern Atom** (Obj 4–6) | 6 tight dialogue beats (~10s each) + **Worksheet 2** (3 Qs, 45s timer) | ~75 sec |
-| **Unit 3A: Configs & Ions** (Obj 7–9) | 6 tight dialogue beats (~10s each) + **Worksheet 3** (3 Qs, 50s timer) | ~80 sec |
-| **Unit 3B: Diagrams & Mastery** (Obj 10–12) | 6 tight dialogue beats (~10s each) + **Final Worksheet 4** (Sulfur + exact `Ni²⁺` Check, 60s timer) | ~90 sec |
-| **Total Full Run** | 12 objectives + 4 timed worksheets (13 questions total) | **~4 min 15 sec** (well under 5 min!) |
-
-- **Pacing Assistance:** A subtle live session clock (`00:00 / 05:00`) displays in the top HUD so the student feels the brisk arcade study pace without stress. Clicking/pressing `Space` while text is typing immediately reveals the full line; pressing again advances immediately.
+- **9 concise objectives** (2 short beats each = 18 dialogue lines, ~1.5–2 minutes of reading)
+- **4 timed worksheets** (`15` individual question JSONs total: `50s` + `50s` + `50s` + `60s`, ~2 minutes active recall)
+- **Total full run:** ~3.5–4.5 minutes — comfortably under 5 minutes while covering 100% of the tested curriculum.
 
 ### 4.3 Forgiving Chemistry Short-Answer Grading
 - **Decision:** Normalize short-answer inputs before checking against accepted variants:
@@ -206,4 +194,5 @@ Chemistry Study Guide/
 - **Coordinate Margin Audit:** Adjusted horizontal text alignment in Objectives 5 (Pauli rule callout), 11 (Bromine valence highlight), and 12 (Sulfur orbital scorecard) so every diagram stays comfortably inside the `616 × 312` clipped chalk region with an 18px safety gap from Mr. Dimino's overlapping cutout card.
 - **Chemistry Notation Normalization Verification:** Unit-tested 9 edge-case student inputs including caret superscripts (`[Ar] 3d^8`, `1s^2 2s^2 2p^4`), Unicode superscripts (`[ar]3d⁸`, `[Ar] 3d⁶`, `18 e⁻`), whitespace variations, and word numbers (`two`).
 - **In-World UI Copy Pass:** Stripped all meta/design-document phrasing (such as `"STATIC SURREAL CHEMISTRY STUDY GAME • UNDER 5 MIN"`, `"voice synth"`, `"7.5 fps memory-sketch boil"`, `"editable via content.js"`, `"SURREAL POP WORKSHEET"`, and `"squigglevision boil"` tooltips) from the visible UI so every on-screen label stays strictly inside Mr. Dimino's classroom world.
+- **Top-Right GitHub Button:** Added a compact 30×30px wiggling GitHub icon link pinned to the top-right corner (`#github-link`), pulling its target URL from `githubUrl` in `config.json` so the repository link can be updated without editing HTML or JS.
 - **Browser Check Note:** Chrome remote debugging was unavailable during automated QA, so interactive visual/audio testing should be checked by opening `index.html` directly in your browser.

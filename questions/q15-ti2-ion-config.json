@@ -1,0 +1,8 @@
+{
+  "type": "short",
+  "prompt": "Write the abbreviated electron configuration for a Ti²⁺ ion (Titanium, #22).",
+  "placeholder": "e.g. [Ar] ...",
+  "accepted": ["[Ar] 3d2", "[Ar]3d2"],
+  "displayAnswer": "[Ar] 3d²",
+  "explanation": "Neutral Ti (#22) is [Ar] 4s² 3d². Removing the two 4s electrons first leaves [Ar] 3d²."
+}

@@ -1,0 +1,12 @@
+{
+  "type": "mc",
+  "prompt": "Which of the following best describes an atomic emission spectrum?",
+  "options": [
+    "A continuous spectrum with no dark gaps",
+    "A spectrum containing lines equally spaced in energy",
+    "A spectrum containing discrete lines that converge at higher energy",
+    "A spectrum containing lines that converge at lower energy"
+  ],
+  "answerIndex": 2,
+  "explanation": "Energy levels get closer together farther from the nucleus, so atomic emission lines converge at higher energy."
+}

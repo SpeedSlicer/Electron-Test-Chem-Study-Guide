@@ -13,6 +13,8 @@
 
   const dom = {
     canvas: document.getElementById("stage-canvas"),
+    githubLink: document.getElementById("github-link"),
+    bgMusic: document.getElementById("bg-music"),
     speakerName: document.getElementById("speaker-name"),
     dialogueBox: document.getElementById("dialogue-box"),
     dialogueText: document.getElementById("dialogue-text"),
@@ -463,6 +465,9 @@
     state.started = true;
     audio.unlock();
     audio.playButtonClick(4);
+    if (dom.bgMusic) {
+      dom.bgMusic.play().catch(() => {});
+    }
     dom.startOverlay.classList.add("hidden");
     loadObjective(0, 0);
   });
@@ -529,6 +534,15 @@
       config = await cfgRes.json();
       objectives = await objRes.json();
       audio.setSyllables(config.voiceSyllables);
+      if (dom.githubLink && config.githubUrl) {
+        dom.githubLink.href = config.githubUrl;
+      }
+      if (dom.bgMusic && config.backingTrack) {
+        if (config.backingTrack.src) dom.bgMusic.src = config.backingTrack.src;
+        if (typeof config.backingTrack.volume === "number") {
+          dom.bgMusic.volume = config.backingTrack.volume;
+        }
+      }
 
       startBoilLoop(config.boilFps);
       buildBottomMenu();

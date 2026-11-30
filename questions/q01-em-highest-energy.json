@@ -1,8 +1,0 @@
-{
-  "type": "short",
-  "prompt": "Which type of electromagnetic wave has the shortest wavelength and highest energy?",
-  "placeholder": "Type your answer...",
-  "accepted": ["gamma", "gamma ray", "gamma rays"],
-  "displayAnswer": "Gamma rays",
-  "explanation": "Energy increases across the spectrum from radio waves all the way up to gamma rays."
-}
