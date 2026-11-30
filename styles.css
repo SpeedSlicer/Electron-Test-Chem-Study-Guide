@@ -1,10 +1,11 @@
 /* Minimalist Surreal Hand-Drawn White-on-Black UI */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
 
 :root {
   --bg: #000000;
   --ink: #ffffff;
   --ink-dim: #bdbdbd;
-  --font-hand: "Chalkboard SE", "Comic Neue", "Marker Felt", "Comic Sans MS", cursive, sans-serif;
+  --font-hand: "Comic Neue", "Chalkboard SE", "Comic Neue", "Marker Felt", "Comic Sans MS", cursive, sans-serif;
   --font-mono: "Courier New", ui-monospace, SFMono-Regular, monospace;
 }
 
