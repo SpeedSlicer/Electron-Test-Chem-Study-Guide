@@ -68,9 +68,9 @@ Every click and worksheet event triggers a distinct procedural Web Audio sound:
   - *High score (≥ 75%):* Joyful warbly surreal arpeggio ("shoop-a-doop-ding!").
   - *Needs review (< 75%):* Goofy melting pitch-drop trombone wobble (encouraging, never harsh).
 
-### 3.3 Backing Track
-- **Decision:** Added an original, royalty-free, calm 4-part a cappella backing loop at `music/backing-track.m4a` (92 KB, seamless 8-bar / 84 BPM loop in D Dorian with formant-synthesized vocal bass, humming choir pads, sleepy pitch-bent scat melody, and soft mouth percussion — inspired by *Crash Twinsanity*'s calm Spiralmouth vocal tracks). Configured via `backingTrack` in `config.json` and started automatically on `START` with no extra HUD buttons.
-- **Rationale:** Provides an immediately playable, goofy, calm voice-based backing track without copyright issues, while remaining trivial to swap for any user-supplied track via `config.json`.
+### 3.3 Backing Track & Cohesive Lo-Fi Audio Tone
+- **Decision:** Processed the user's `music/musicpiano.mp3` into a seamless 52.6-second stereo lo-fi tape loop at `music/backing-track-piano.m4a` (`0.965x` gentle slow-down, organic cassette wow & flutter pitch wobble, 2-pole ~3.1 kHz warm low-pass rolloff, soft analog `tanh` tape saturation, subtle cross-stereo ghost echo, and a 1.6s equal-power loop wrap), deleted the old `backing-track.m4a`, and routed all Web Audio SFX in `audio.js` through a matching warm lo-fi cassette bus (`WaveShaperNode` + 2.6 kHz low-pass + vocal-formant filters).
+- **Rationale:** Gives the user's piano track the exact warm, dreamy, slightly detuned surreal mood of the original backing track without using speech voices, while using a fresh filename (`backing-track-piano.m4a`) so browsers never serve a stale cached audio file.
 
 ---
 

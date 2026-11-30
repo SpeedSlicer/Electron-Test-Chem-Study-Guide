@@ -1,7 +1,13 @@
+/**
+ * Web Audio synthesizer for Mr. Dimino's voice and lo-fi UI sound effects.
+ * All sounds route through a shared warm tape-style bus (gentle saturation +
+ * low-pass rolloff) so they blend naturally with the lo-fi piano backing track.
+ */
 (function () {
   class SurrealAudio {
     constructor(syllables = []) {
       this.ctx = null;
+      this.masterBus = null;
       this.noiseBuffer = null;
       this.sfxEnabled = true;
       this.syllableIdx = 0;
@@ -20,11 +26,37 @@
         if (AudioCtx) {
           this.ctx = new AudioCtx();
           this.noiseBuffer = this._createNoiseBuffer(this.ctx);
+          this.masterBus = this._createLofiBus(this.ctx);
         }
       }
       if (this.ctx && this.ctx.state === "suspended") {
         this.ctx.resume().catch(() => {});
       }
+    }
+
+    // Shared warm lo-fi cassette bus: soft analog saturation + warm low-pass rolloff
+    _createLofiBus(ctx) {
+      const shaper = ctx.createWaveShaper();
+      const n = 512;
+      const curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = Math.tanh(x * 1.45);
+      }
+      shaper.curve = curve;
+
+      const lpf = ctx.createBiquadFilter();
+      lpf.type = "lowpass";
+      lpf.frequency.value = 2600;
+      lpf.Q.value = 0.7;
+
+      const out = ctx.createGain();
+      out.gain.value = 0.92;
+
+      shaper.connect(lpf);
+      lpf.connect(out);
+      out.connect(ctx.destination);
+      return shaper;
     }
 
     _createNoiseBuffer(ctx) {
@@ -37,9 +69,7 @@
       return buffer;
     }
 
-    /**
-     * Synthesizes one surreal "shoop a doop a doop" syllable for Mr. Dimino
-     */
+    // Synthesizes one "shoop a doop a doop" syllable for Mr. Dimino
     playShoopSyllable(pitchBias = 1.0) {
       this.unlock();
       if (!this.ctx || !this.syllables.length) return;
@@ -48,11 +78,9 @@
       const syl = this.syllables[this.syllableIdx % this.syllables.length];
       this.syllableIdx++;
 
-      // Slight random surreal wobble each syllable
       const wobble = pitchBias * (0.94 + Math.random() * 0.14);
       const dur = syl.dur;
 
-      // 1. Optional "sh" / "d" / "p" consonant puff
       if (syl.noise && this.noiseBuffer) {
         const src = this.ctx.createBufferSource();
         src.buffer = this.noiseBuffer;
@@ -60,42 +88,40 @@
         const filt = this.ctx.createBiquadFilter();
         filt.type = "bandpass";
         filt.frequency.setValueAtTime(
-          syl.noise === "sh" ? 2900 : syl.noise === "d" ? 650 : 1200,
+          syl.noise === "sh" ? 2400 : syl.noise === "d" ? 620 : 1100,
           now
         );
-        filt.Q.setValueAtTime(syl.noise === "sh" ? 2.2 : 3.5, now);
+        filt.Q.setValueAtTime(syl.noise === "sh" ? 2.2 : 3.4, now);
 
         const g = this.ctx.createGain();
         const burstDur = syl.noise === "sh" ? 0.032 : 0.015;
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(syl.noise === "sh" ? 0.07 : 0.09, now + 0.005);
+        g.gain.linearRampToValueAtTime(syl.noise === "sh" ? 0.065 : 0.085, now + 0.005);
         g.gain.exponentialRampToValueAtTime(0.0008, now + burstDur);
 
         src.connect(filt);
         filt.connect(g);
-        g.connect(this.ctx.destination);
+        g.connect(this.masterBus);
         src.start(now);
         src.stop(now + burstDur + 0.005);
       }
 
-      // 2. Vowel body: triangle oscillator through sweeping vocal formant bandpass
       const osc = this.ctx.createOscillator();
       osc.type = "triangle";
       osc.frequency.setValueAtTime(syl.f0 * wobble, now);
       osc.frequency.exponentialRampToValueAtTime(syl.f1 * wobble, now + dur * 0.65);
       osc.frequency.exponentialRampToValueAtTime((syl.f0 * 0.92) * wobble, now + dur);
 
-      // Subtle surreal vibrato
       const lfo = this.ctx.createOscillator();
       const lfoGain = this.ctx.createGain();
-      lfo.frequency.setValueAtTime(22 + Math.random() * 10, now);
-      lfoGain.gain.setValueAtTime(8, now);
+      lfo.frequency.setValueAtTime(20 + Math.random() * 10, now);
+      lfoGain.gain.setValueAtTime(7, now);
       lfo.connect(lfoGain);
       lfoGain.connect(osc.frequency);
 
       const formant = this.ctx.createBiquadFilter();
       formant.type = "bandpass";
-      formant.Q.setValueAtTime(4.2, now);
+      formant.Q.setValueAtTime(4.0, now);
       formant.frequency.setValueAtTime(syl.formant0 * wobble, now);
       formant.frequency.exponentialRampToValueAtTime(syl.formant1 * wobble, now + dur * 0.7);
 
@@ -106,7 +132,7 @@
 
       osc.connect(formant);
       formant.connect(gain);
-      gain.connect(this.ctx.destination);
+      gain.connect(this.masterBus);
 
       lfo.start(now);
       osc.start(now);
@@ -114,73 +140,76 @@
       osc.stop(now + dur + 0.01);
     }
 
-    /**
-     * Rubbery surreal spring-pop for general UI & bottom menu buttons
-     */
+    // Soft lo-fi formant-filtered pop for buttons and objective tabs
     playButtonClick(variant = 0) {
       if (!this.sfxEnabled) return;
       this.unlock();
       if (!this.ctx) return;
 
       const now = this.ctx.currentTime;
-      const base = 260 + (variant % 5) * 42 + Math.random() * 25;
+      const base = 195 + (variant % 5) * 28 + Math.random() * 16;
 
       const osc = this.ctx.createOscillator();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(base, now);
-      osc.frequency.exponentialRampToValueAtTime(base * 1.95, now + 0.055);
-      osc.frequency.exponentialRampToValueAtTime(base * 0.72, now + 0.13);
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(base * 0.85, now);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.55, now + 0.05);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.78, now + 0.13);
+
+      const formant = this.ctx.createBiquadFilter();
+      formant.type = "bandpass";
+      formant.frequency.setValueAtTime(480, now);
+      formant.frequency.exponentialRampToValueAtTime(920, now + 0.055);
+      formant.Q.setValueAtTime(3.2, now);
 
       const gain = this.ctx.createGain();
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.14, now + 0.01);
+      gain.gain.linearRampToValueAtTime(0.17, now + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
 
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
+      osc.connect(formant);
+      formant.connect(gain);
+      gain.connect(this.masterBus);
       osc.start(now);
       osc.stop(now + 0.15);
     }
 
-    /**
-     * Surreal bubbly squelch/boing when clicking a multiple-choice worksheet button
-     */
+    // Warm wobbly vocal-formant boing when selecting a multiple-choice answer
     playOptionClick(optionIndex = 0) {
       if (!this.sfxEnabled) return;
       this.unlock();
       if (!this.ctx) return;
 
       const now = this.ctx.currentTime;
-      const pitches = [210, 265, 330, 415];
-      const f = pitches[optionIndex % pitches.length] * (0.96 + Math.random() * 0.08);
+      const pitches = [185, 220, 262, 311];
+      const f = pitches[optionIndex % pitches.length] * (0.96 + Math.random() * 0.07);
 
       const osc1 = this.ctx.createOscillator();
       const osc2 = this.ctx.createOscillator();
       osc1.type = "triangle";
       osc2.type = "sine";
 
-      osc1.frequency.setValueAtTime(f * 0.7, now);
-      osc1.frequency.exponentialRampToValueAtTime(f * 1.8, now + 0.07);
-      osc1.frequency.exponentialRampToValueAtTime(f * 1.15, now + 0.16);
+      osc1.frequency.setValueAtTime(f * 0.78, now);
+      osc1.frequency.exponentialRampToValueAtTime(f * 1.48, now + 0.07);
+      osc1.frequency.exponentialRampToValueAtTime(f * 1.05, now + 0.17);
 
-      osc2.frequency.setValueAtTime(f * 1.4, now);
-      osc2.frequency.exponentialRampToValueAtTime(f * 0.65, now + 0.15);
+      osc2.frequency.setValueAtTime(f * 1.25, now);
+      osc2.frequency.exponentialRampToValueAtTime(f * 0.75, now + 0.16);
 
       const filt = this.ctx.createBiquadFilter();
       filt.type = "bandpass";
-      filt.frequency.setValueAtTime(500, now);
-      filt.frequency.exponentialRampToValueAtTime(1600, now + 0.08);
-      filt.Q.setValueAtTime(5, now);
+      filt.frequency.setValueAtTime(430, now);
+      filt.frequency.exponentialRampToValueAtTime(1150, now + 0.085);
+      filt.Q.setValueAtTime(3.8, now);
 
       const gain = this.ctx.createGain();
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.16, now + 0.012);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.014);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
 
       osc1.connect(filt);
       osc2.connect(filt);
       filt.connect(gain);
-      gain.connect(this.ctx.destination);
+      gain.connect(this.masterBus);
 
       osc1.start(now);
       osc2.start(now);
@@ -188,9 +217,7 @@
       osc2.stop(now + 0.19);
     }
 
-    /**
-     * Tiny surreal chalk-bubble pop when typing inside a short-answer input
-     */
+    // Soft chalk-like lo-fi tap when typing inside a short-answer input
     playKeyScratch() {
       if (!this.sfxEnabled) return;
       this.unlock();
@@ -198,25 +225,23 @@
 
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
-      osc.type = "sine";
-      const f = 480 + Math.random() * 260;
+      osc.type = "triangle";
+      const f = 310 + Math.random() * 140;
       osc.frequency.setValueAtTime(f, now);
-      osc.frequency.exponentialRampToValueAtTime(f * 1.3, now + 0.035);
+      osc.frequency.exponentialRampToValueAtTime(f * 1.22, now + 0.032);
 
       const g = this.ctx.createGain();
       g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(0.045, now + 0.006);
-      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.04);
+      g.gain.linearRampToValueAtTime(0.055, now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.042);
 
       osc.connect(g);
-      g.connect(this.ctx.destination);
+      g.connect(this.masterBus);
       osc.start(now);
-      osc.stop(now + 0.045);
+      osc.stop(now + 0.048);
     }
 
-    /**
-     * Surreal descending-then-warbling slide whistle when a timed worksheet appears
-     */
+    // Dreamy lo-fi warped swoop when a worksheet opens
     playWorksheetAppear() {
       if (!this.sfxEnabled) return;
       this.unlock();
@@ -224,30 +249,29 @@
 
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(620, now);
-      osc.frequency.exponentialRampToValueAtTime(190, now + 0.18);
-      osc.frequency.exponentialRampToValueAtTime(480, now + 0.34);
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.exponentialRampToValueAtTime(175, now + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(360, now + 0.36);
 
       const filt = this.ctx.createBiquadFilter();
-      filt.type = "lowpass";
-      filt.frequency.setValueAtTime(1200, now);
+      filt.type = "bandpass";
+      filt.frequency.setValueAtTime(750, now);
+      filt.Q.setValueAtTime(2.6, now);
 
       const g = this.ctx.createGain();
       g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(0.12, now + 0.02);
+      g.gain.linearRampToValueAtTime(0.18, now + 0.025);
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
 
       osc.connect(filt);
       filt.connect(g);
-      g.connect(this.ctx.destination);
+      g.connect(this.masterBus);
       osc.start(now);
       osc.stop(now + 0.4);
     }
 
-    /**
-     * Hollow surreal drip-tock for final 10 seconds of a worksheet timer
-     */
+    // Muted lo-fi wood-drip tick during the final 10 seconds of a worksheet
     playTimerTick(urgent = false) {
       if (!this.sfxEnabled) return;
       this.unlock();
@@ -256,24 +280,22 @@
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       osc.type = "sine";
-      const base = urgent ? 740 : 520;
+      const base = urgent ? 560 : 410;
       osc.frequency.setValueAtTime(base, now);
-      osc.frequency.exponentialRampToValueAtTime(base * 0.55, now + 0.06);
+      osc.frequency.exponentialRampToValueAtTime(base * 0.58, now + 0.06);
 
       const g = this.ctx.createGain();
       g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(urgent ? 0.11 : 0.07, now + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.07);
+      g.gain.linearRampToValueAtTime(urgent ? 0.11 : 0.07, now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.075);
 
       osc.connect(g);
-      g.connect(this.ctx.destination);
+      g.connect(this.masterBus);
       osc.start(now);
-      osc.stop(now + 0.08);
+      osc.stop(now + 0.085);
     }
 
-    /**
-     * Surreal submit celebration (pass) or goofy warbling melt (needs review)
-     */
+    // Warm lo-fi tape arpeggio on pass, or gentle melting slide on review
     playSubmit(passed) {
       if (!this.sfxEnabled) return;
       this.unlock();
@@ -281,51 +303,56 @@
 
       const now = this.ctx.currentTime;
       if (passed) {
-        // Warbly surreal upward chord arpeggio
-        const notes = [261.6, 329.6, 392.0, 523.25, 659.25];
+        // Warm D-Dorian / major-7th tape chord swell matching the lo-fi piano vibe
+        const notes = [293.66, 349.23, 440.0, 523.25, 659.25];
         notes.forEach((freq, i) => {
-          const t = now + i * 0.075;
-          const osc = this.ctx.createOscillator();
-          osc.type = i % 2 === 0 ? "triangle" : "sine";
-          osc.frequency.setValueAtTime(freq * 0.92, t);
-          osc.frequency.exponentialRampToValueAtTime(freq * 1.03, t + 0.06);
-          osc.frequency.exponentialRampToValueAtTime(freq, t + 0.22);
-
-          const g = this.ctx.createGain();
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(0.13, t + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-
-          osc.connect(g);
-          g.connect(this.ctx.destination);
-          osc.start(t);
-          osc.stop(t + 0.3);
-        });
-      } else {
-        // Surreal rubbery melting wobble (playful, not harsh)
-        const notes = [340, 295, 235, 175];
-        notes.forEach((freq, i) => {
-          const t = now + i * 0.105;
+          const t = now + i * 0.08;
           const osc = this.ctx.createOscillator();
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, t);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.78, t + 0.13);
+          osc.frequency.setValueAtTime(freq * 0.94, t);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.02, t + 0.07);
+          osc.frequency.exponentialRampToValueAtTime(freq, t + 0.28);
 
           const filt = this.ctx.createBiquadFilter();
           filt.type = "bandpass";
-          filt.frequency.setValueAtTime(650 - i * 90, t);
-          filt.Q.setValueAtTime(3.2, t);
+          filt.frequency.setValueAtTime(freq * 1.7, t);
+          filt.Q.setValueAtTime(2.2, t);
 
           const g = this.ctx.createGain();
           g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(0.16, t + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+          g.gain.linearRampToValueAtTime(0.16, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
 
           osc.connect(filt);
           filt.connect(g);
-          g.connect(this.ctx.destination);
+          g.connect(this.masterBus);
           osc.start(t);
-          osc.stop(t + 0.18);
+          osc.stop(t + 0.36);
+        });
+      } else {
+        const notes = [310, 270, 220, 165];
+        notes.forEach((freq, i) => {
+          const t = now + i * 0.11;
+          const osc = this.ctx.createOscillator();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.78, t + 0.14);
+
+          const filt = this.ctx.createBiquadFilter();
+          filt.type = "bandpass";
+          filt.frequency.setValueAtTime(560 - i * 75, t);
+          filt.Q.setValueAtTime(3.0, t);
+
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.17, t + 0.018);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+
+          osc.connect(filt);
+          filt.connect(g);
+          g.connect(this.masterBus);
+          osc.start(t);
+          osc.stop(t + 0.2);
         });
       }
     }
