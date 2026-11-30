@@ -15,6 +15,8 @@
     canvas: document.getElementById("stage-canvas"),
     githubLink: document.getElementById("github-link"),
     bgMusic: document.getElementById("bg-music"),
+    btnMusicMute: document.getElementById("btn-music-mute"),
+    volumeSlider: document.getElementById("volume-slider"),
     speakerName: document.getElementById("speaker-name"),
     dialogueBox: document.getElementById("dialogue-box"),
     dialogueText: document.getElementById("dialogue-text"),
@@ -39,6 +41,9 @@
 
   const state = {
     started: false,
+    musicMuted: false,
+    masterVolume: 1.0,
+    baseMusicVolume: 0.42,
     objIdx: 0,
     beatIdx: 0,
     completedWorksheets: {},
@@ -460,12 +465,45 @@
     dom.summaryOverlay.classList.remove("hidden");
   }
 
+  function syncAudioLevels() {
+    audio.setVolume(state.masterVolume);
+    if (dom.bgMusic) {
+      dom.bgMusic.volume = Math.max(0, Math.min(1, state.baseMusicVolume * state.masterVolume));
+      dom.bgMusic.muted = state.musicMuted;
+    }
+    if (dom.btnMusicMute) {
+      dom.btnMusicMute.classList.toggle("muted", state.musicMuted);
+      dom.btnMusicMute.setAttribute("aria-pressed", String(state.musicMuted));
+      dom.btnMusicMute.title = state.musicMuted ? "Unmute music" : "Mute music";
+      dom.btnMusicMute.setAttribute("aria-label", state.musicMuted ? "Unmute music" : "Mute music");
+    }
+  }
+
   /* ==================== EVENTS ==================== */
+  if (dom.btnMusicMute) {
+    dom.btnMusicMute.addEventListener("click", () => {
+      state.musicMuted = !state.musicMuted;
+      audio.playButtonClick(state.musicMuted ? 0 : 2);
+      syncAudioLevels();
+      if (!state.musicMuted && state.started && dom.bgMusic && dom.bgMusic.paused) {
+        dom.bgMusic.play().catch(() => {});
+      }
+    });
+  }
+
+  if (dom.volumeSlider) {
+    dom.volumeSlider.addEventListener("input", (e) => {
+      state.masterVolume = Number(e.target.value) / 100;
+      syncAudioLevels();
+    });
+  }
+
   dom.btnStart.addEventListener("click", () => {
     state.started = true;
     audio.unlock();
+    syncAudioLevels();
     audio.playButtonClick(4);
-    if (dom.bgMusic) {
+    if (dom.bgMusic && !state.musicMuted) {
       dom.bgMusic.play().catch(() => {});
     }
     dom.startOverlay.classList.add("hidden");
@@ -540,9 +578,10 @@
       if (dom.bgMusic && config.backingTrack) {
         if (config.backingTrack.src) dom.bgMusic.src = config.backingTrack.src;
         if (typeof config.backingTrack.volume === "number") {
-          dom.bgMusic.volume = config.backingTrack.volume;
+          state.baseMusicVolume = config.backingTrack.volume;
         }
       }
+      syncAudioLevels();
 
       startBoilLoop(config.boilFps);
       buildBottomMenu();

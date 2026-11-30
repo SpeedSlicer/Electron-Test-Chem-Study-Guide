@@ -8,6 +8,8 @@
     constructor(syllables = []) {
       this.ctx = null;
       this.masterBus = null;
+      this.masterGain = null;
+      this.volume = 1.0;
       this.noiseBuffer = null;
       this.sfxEnabled = true;
       this.syllableIdx = 0;
@@ -17,6 +19,13 @@
     setSyllables(syllables) {
       if (Array.isArray(syllables) && syllables.length > 0) {
         this.syllables = syllables;
+      }
+    }
+
+    setVolume(vol) {
+      this.volume = Math.max(0, Math.min(1, Number(vol) || 0));
+      if (this.masterGain && this.ctx) {
+        this.masterGain.gain.setTargetAtTime(0.92 * this.volume, this.ctx.currentTime, 0.015);
       }
     }
 
@@ -51,7 +60,8 @@
       lpf.Q.value = 0.7;
 
       const out = ctx.createGain();
-      out.gain.value = 0.92;
+      out.gain.value = 0.92 * this.volume;
+      this.masterGain = out;
 
       shaper.connect(lpf);
       lpf.connect(out);

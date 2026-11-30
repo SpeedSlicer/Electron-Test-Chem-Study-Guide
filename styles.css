@@ -38,37 +38,38 @@ html, body {
 /* ==================== FRAME-BY-FRAME WIGGLING LINES ==================== */
 body[data-boil-frame="0"] .wiggly-border,
 body[data-boil-frame="0"] .sketch-btn,
-body[data-boil-frame="0"] .github-btn,
+body[data-boil-frame="0"] .icon-btn,
+body[data-boil-frame="0"] .sketch-slider,
 body[data-boil-frame="0"] .mc-checkbox {
   filter: url(#boil-0);
 }
 body[data-boil-frame="1"] .wiggly-border,
 body[data-boil-frame="1"] .sketch-btn,
-body[data-boil-frame="1"] .github-btn,
+body[data-boil-frame="1"] .icon-btn,
+body[data-boil-frame="1"] .sketch-slider,
 body[data-boil-frame="1"] .mc-checkbox {
   filter: url(#boil-1);
 }
 body[data-boil-frame="2"] .wiggly-border,
 body[data-boil-frame="2"] .sketch-btn,
-body[data-boil-frame="2"] .github-btn,
+body[data-boil-frame="2"] .icon-btn,
+body[data-boil-frame="2"] .sketch-slider,
 body[data-boil-frame="2"] .mc-checkbox {
   filter: url(#boil-2);
 }
 body[data-boil-frame="3"] .wiggly-border,
 body[data-boil-frame="3"] .sketch-btn,
-body[data-boil-frame="3"] .github-btn,
+body[data-boil-frame="3"] .icon-btn,
+body[data-boil-frame="3"] .sketch-slider,
 body[data-boil-frame="3"] .mc-checkbox {
   filter: url(#boil-3);
 }
 
-/* ==================== TINY TOP-RIGHT GITHUB BUTTON ==================== */
-.github-btn {
-  position: fixed;
-  top: 10px;
-  right: 12px;
-  z-index: 50;
+/* ==================== TOP CORNER CONTROLS ==================== */
+.icon-btn {
   width: 30px;
   height: 30px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -77,15 +78,83 @@ body[data-boil-frame="3"] .mc-checkbox {
   border: 2px solid var(--ink);
   border-radius: 7px 10px 6px 9px;
   text-decoration: none;
-  opacity: 0.8;
+  cursor: pointer;
+  opacity: 0.85;
   transition: transform 0.08s ease, background 0.1s ease, color 0.1s ease, opacity 0.1s ease;
 }
 
-.github-btn:hover {
+.icon-btn:hover {
   opacity: 1;
   background: var(--ink);
   color: var(--bg);
   transform: scale(1.08) rotate(-2deg);
+}
+
+.icon-btn .mute-slash {
+  display: none;
+}
+
+.icon-btn.muted {
+  border-style: dashed;
+  opacity: 0.65;
+}
+
+.icon-btn.muted .mute-slash {
+  display: inline;
+}
+
+.github-btn {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 50;
+}
+
+.audio-controls {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sketch-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 84px;
+  height: 10px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.sketch-slider:hover {
+  opacity: 1;
+}
+
+.sketch-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+}
+
+.sketch-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--bg);
+  cursor: pointer;
 }
 
 /* ==================== LAYOUT ==================== */
